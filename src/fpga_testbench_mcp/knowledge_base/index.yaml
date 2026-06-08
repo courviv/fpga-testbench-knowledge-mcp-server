@@ -1,0 +1,126 @@
+# FPGA Testbench Knowledge Base Index
+# 知识库总索引 - 定义所有类别、文章、模板
+
+categories:
+  - id: methodology
+    name: "验证方法学"
+    description: "FPGA 验证方法学与策略"
+  - id: bus-protocols
+    name: "总线协议"
+    description: "常用总线协议及 BFM 设计"
+  - id: components
+    name: "Testbench 组件"
+    description: "时钟复位、BFM、检查器等组件设计"
+  - id: assertions
+    name: "断言与检查"
+    description: "SVA 断言基础与验证模式"
+  - id: tools
+    name: "仿真工具"
+    description: "ModelSim、Vivado XSim 等工具使用指南"
+
+articles:
+  - id: directed-testing
+    category: methodology
+    file: methodology/directed-testing.md
+    title: "定向测试方法"
+    tags: [verilog, testbench, directed-testing]
+    summary: "Verilog 定向测试的基本方法和最佳实践"
+    difficulty: beginner
+  - id: code-coverage
+    category: methodology
+    file: methodology/code-coverage.md
+    title: "代码覆盖率基础"
+    tags: [verilog, coverage, toggle, fsm]
+    summary: "Toggle、语句、分支、FSM 覆盖率概念与收集方法"
+    difficulty: beginner
+  - id: axi4
+    category: bus-protocols
+    file: bus-protocols/axi4.md
+    title: "AXI4 协议基础与 BFM 设计"
+    tags: [axi4, amba, bfm, protocol]
+    summary: "AXI4 通道结构、握手机制与简化 BFM 实现"
+    difficulty: intermediate
+  - id: avalon-mm
+    category: bus-protocols
+    file: bus-protocols/avalon-mm.md
+    title: "Avalon-MM 接口与 Testbench 集成"
+    tags: [avalon, intel, bfm, memory-mapped]
+    summary: "Avalon-MM 接口时序、BFM 设计与 testbench 集成方法"
+    difficulty: intermediate
+  - id: clock-reset
+    category: components
+    file: components/clock-reset.md
+    title: "时钟与复位生成"
+    tags: [clock, reset, generation, timing]
+    summary: "Testbench 中时钟生成方式与复位策略（同步/异步）"
+    difficulty: beginner
+  - id: bfm-patterns
+    category: components
+    file: components/bfm-patterns.md
+    title: "BFM 设计模式"
+    tags: [bfm, task, interface, stimulus]
+    summary: "任务型 BFM、接口封装、激励生成等常用 BFM 设计模式"
+    difficulty: intermediate
+  - id: checkers
+    category: components
+    file: components/checkers.md
+    title: "结果检查方法"
+    tags: [checker, golden-data, assertion, self-checking]
+    summary: "Golden data 比较、assertion 检查、自检 testbench 设计"
+    difficulty: intermediate
+  - id: basic-sva
+    category: assertions
+    file: assertions/basic-sva.md
+    title: "SystemVerilog Assertion 入门"
+    tags: [sva, assertion, property, sequence]
+    summary: "SVA 基础语法、常用断言模式与仿真中的应用"
+    difficulty: intermediate
+  - id: modelsim
+    category: tools
+    file: tools/modelsim.md
+    title: "ModelSim/QuestaSim 使用指南"
+    tags: [modelsim, questasim, simulation, waveform]
+    summary: "仿真脚本编写、波形查看、常用 Tcl 命令与调试技巧"
+    difficulty: beginner
+  - id: vivado-xsim
+    category: tools
+    file: tools/vivado-xsim.md
+    title: "Vivado XSim 使用指南"
+    tags: [vivado, xsim, xilinx, simulation]
+    summary: "Vivado 仿真流程、XSim 配置与常见问题排查"
+    difficulty: beginner
+
+templates:
+  - id: basic-tb
+    file: templates/basic-tb.v
+    title: "基础 Testbench 骨架"
+    description: "包含时钟、复位、DUT 例化、简单激励的完整 testbench 模板"
+    params:
+      - name: module_name
+        description: "被测模块名称"
+        default: "dut"
+      - name: clk_period
+        description: "时钟周期（ns）"
+        default: "10"
+  - id: clock-gen
+    file: templates/clock-gen.v
+    title: "时钟生成模块"
+    description: "可配置频率和占空比的时钟生成模块"
+    params:
+      - name: clk_period
+        description: "时钟周期（ns）"
+        default: "10"
+      - name: duty_cycle
+        description: "占空比（百分比）"
+        default: "50"
+  - id: axi-bfm
+    file: templates/axi-bfm.v
+    title: "AXI4-Lite Master BFM"
+    description: "简化的 AXI4-Lite 主机总线功能模型，支持读写操作"
+    params:
+      - name: data_width
+        description: "数据位宽"
+        default: "32"
+      - name: addr_width
+        description: "地址位宽"
+        default: "32"

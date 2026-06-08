@@ -1,0 +1,23 @@
+# 模板元数据 — 与 index.yaml 中 templates 部分对应
+# 此文件为可选的手工编辑参考
+
+basic-tb:
+  title: "基础 Testbench 骨架"
+  description: "包含时钟、复位、DUT 例化、简单激励的完整 testbench 模板"
+  params:
+    - module_name: 被测模块名称
+    - clk_period: 时钟周期（ns）
+
+clock-gen:
+  title: "时钟生成模块"
+  description: "可配置频率和占空比的时钟生成模块，支持抖动"
+  params:
+    - clk_period: 时钟周期（ns）
+    - duty_cycle: 占空比（%）
+
+axi-bfm:
+  title: "AXI4-Lite Master BFM"
+  description: "简化的 AXI4-Lite 主机总线功能模型，支持读写操作和超时保护"
+  params:
+    - data_width: 数据位宽
+    - addr_width: 地址位宽
